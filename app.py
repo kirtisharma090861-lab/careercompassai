@@ -1,6 +1,8 @@
 from flask import Flask, render_template, request, send_from_directory,jsonify
 from openai import OpenAI
 client=OpenAI()
+import os
+client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY"))
 app = Flask(__name__, template_folder=".")
 @app.route("/")
 def home():
