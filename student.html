@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerCompassAI-Student Information</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigion>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="assessment-nav">
+        <h2>CareerCompass<span> AI</span></h2>
+    </nav>
+    <section class="student-section">
+        <div class="student-card">
+        <h1>Create Your Career Profile</h1>
+        <p class="subtitle">
+            Tell us a little about yourself so e can personalize your career recommendations.
+        </p>
+        <form action="/save-student" method="POST" id="studentForm">
+            <div class="input-row">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" id="name" name="name" required>
+                    <input type="number" id="age" name="age" required>
+                        <select id="grade" name="grade">
+                            <option value="">Select Grade</option>
+                            <option value="12">Grade 12</option>
+                        </select>
+                        <input type="hidden" id="stream" name="stream">
+                        <select id="goal" name="goal">
+                            <option value="">Select Goal</option>
+                            <option>Bachelor's Degree</option>
+                            <option>Professional Course</option>
+                            <option>Government Exams</option>
+                            <option>Still Exploring</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Select Your Stream</label>
+            <div class="stream-options">
+                        <button type="button" class="stream-card" onclick="selectStream('Science',this)">
+                            <div class="stream-icon">🔬</div>
+                            <h3>Science</h3>
+                        </button>
+                        <button type="button" class="stream-card" onclick="selectStream('Commerce',this)">
+                            <div class="stream-icon">📊</div>
+                            <h3>Commerce</h3>
+                        </button>
+                        <button type="button" class="stream-card" onclick="selectStream('Humanities',this)">
+                            <div class="stream-icon">📚</div>
+                            <h3>Humanities</h3>
+                        </button>
+            </div>
+                <input type="hidden" id="stream" name="stream">
+            </div>
+        <div id="scienceOptions" class="stream-extra">
+            <label for="scienceCombination">
+                Science Combination
+            </label>
+            <select id="scienceCombination" name="scienceCombinaion">
+                <option value="">Select combination</option>
+                <option value="PCM">PCM-Physics,Chemistry,Mathematics</option>
+                <option value="PCB">PCB-Physics,Cheistry,Biology</option>
+                <option value="PCMB">PCMB-Physics,chemistry,Mathematics,Biology</option>   
+            </select>
+        </div>
+        </div>
+        <p class="note">
+            Currently designed for students planning to pursue higher education in India.
+        </p>
+        <button type="submit">
+            Continue
+        </button>
+        </form>
+    </section>
+    <script>
+        function selectStream(stream,card){
+            document.getElementById("stream").value=stream;
+            document.querySelectorAll(".stream-card").forEach(function(item) {
+                item.classList.remove("active");
+            });
+            card.classList.add("active");
+            const scienceOptions= document.getElementById("scienceOptions");
+            if(stream==="Science"){
+                scienceOptions.style.display="block";
+            } else{
+                scienceOptions.style.display="none";
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerCompassAI | Chat</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="chatbot-container">
+        <div class="chatbot-header">
+            <p class="chatbot-eyebrow">CAREERCOMPASSAI</p>
+            <h1>Your Career Assistant</h1>
+            <p>
+                Ask me anything about careers, courses, skills,
+                or your assessment results.
+            </p>
+        </div>
+        <div class="chat-window" id="chatWindow">
+            <div class="message ai-message">
+                <div class="message-label">
+                    CareerCompassAI
+                </div>
+                <p>
+                    Hi! 👋 I'm your CareerCompassAI assistant.
+                    Ask me about careers, your strengths,
+                    courses, or anything related to your career path.
+                </p>
+            </div>
+        </div>
+        <div class="chat-input-area">
+            <input
+                type="text"
+                id="userInput"
+                placeholder="Ask something about your career..."
+                autocomplete="off"
+            >
+            <button id="sendButton">
+                Send →
+            </button>
+        </div>
+        <a href="/results.html" class="back-results">
+            ← Back to Results
+        </a>
+    </div>
+    <script src="/chatbot.js"></script>
+</body>
+</html>

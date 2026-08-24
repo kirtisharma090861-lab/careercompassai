@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>CareerCompassAI | Your Results</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="results-container">
+    <div class="results-header">
+        <p class="eyebrow">
+            CAREERCOMPASSAI
+        </p>
+        <h1>Your Career Profile</h1>
+        <p>
+            We've analysed your academic profile,
+            skills, personality and interests.
+        </p>
+    </div>
+    <!-- MAIN INTEREST -->
+    <section class="result-highlight">
+        <p>Your strongest interest area</p>
+        <h2>{{ strongest_interest }}</h2>
+    </section>
+    <!-- SCORES -->
+    <section class="score-section">
+        <h2>Your Assessment Scores</h2>
+        <div class="score-grid">
+            <div class="score-card">
+                <span>Academics</span>
+                <strong>{{ academic_score }}/60</strong>
+            </div>
+            <div class="score-card">
+                <span>Skills</span>
+                <strong>{{ skill_score }}/50</strong>
+            </div>
+            <div class="score-card">
+                <span>Personality</span>
+                <strong>{{ personality_score }}/50</strong>
+            </div>
+            <div class="score-card">
+                <span>Interests</span>
+                <strong>{{ interest_score }}/40</strong>
+            </div>
+        </div>
+    </section>
+    <!-- CAREERS -->
+    <section class="career-section">
+        <h2>Career Matches</h2>
+        <p>
+            These careers align with your strongest interest area.
+        </p>
+        <div class="career-grid">
+            {% for career, reason in career_matches %}
+            <div class="career-card">
+                <span class="career-number">
+                    {{ loop.index }}
+                </span>
+                <h3>
+                    {{ career }}
+                </h3>
+                <p>
+                    {{ reason }}
+                </p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    <!-- CHATBOT -->
+    <section class="chatbot-prompt">
+        <h2>Want to understand your results?</h2>
+        <p>
+            Ask CareerCompassAI about your career matches,
+            strengths or possible career paths.
+        </p>
+        <a href="/chatbot.html">
+            <button type="button">
+                Talk to CareerCompassAI →
+            </button>
+        </a>
+    </section>
+</div>
+</body>
+</html>
