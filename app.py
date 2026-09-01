@@ -1,8 +1,5 @@
 from flask import Flask, render_template, request, send_from_directory,jsonify
-from openai import OpenAI
-client=OpenAI()
 import os
-client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY"))
 app = Flask(__name__, template_folder=".")
 @app.route("/")
 def home():
@@ -223,10 +220,9 @@ def assessment_submit():
             ("Marketing Specialist", "Business, creativity and communication"),
             ("Researcher", "Analysis, investigation and learning")
         ]
-
-
     return render_template(
         "results.html",
+        stream=stream,
         academic_score=academic_score,
         skill_score=skill_score,
         personality_score=personality_score,
@@ -238,33 +234,146 @@ def assessment_submit():
 def chat():
 
     data = request.get_json()
-    user_message = data.get("message", "")
 
-    try:
+    message = data.get("message", "").lower()
 
-        response = client.responses.create(
-            model="gpt-5.6",
-            instructions="""
-            You are CareerCompassAI, a friendly career guidance assistant.
+    stream = data.get("stream", "Unknown")
+    strongest_interest = data.get("strongest_interest", "Unknown")
 
-            Help students understand careers, education paths, skills,
-            interests and assessment results.
+    academic_score = data.get("academic_score", 0)
+    skill_score = data.get("skill_score", 0)
+    personality_score = data.get("personality_score", 0)
+    interest_score = data.get("interest_score", 0)
 
-            Give clear, supportive and age-appropriate guidance.
-            """,
-            input=user_message
+
+    # WHY WAS THIS RESULT GIVEN?
+    if "why" in message:
+
+        reply = (
+            f"Your result is based on several parts of your assessment. "
+            f"You selected the {stream} stream, and your strongest "
+            f"interest area was {strongest_interest}. "
+            f"Your scores were Academics: {academic_score}/60, "
+            f"Skills: {skill_score}/50, "
+            f"Personality: {personality_score}/50, "
+            f"and Interests: {interest_score}/40. "
+            f"These factors are combined to create your career matches."
         )
 
-        return jsonify({
-            "reply": response.output_text
-        })
 
-    except Exception as error:
+    # CAREER QUESTIONS
+    elif "career" in message or "careers" in message or "options" in message:
+        if stream.lower() == "humanities":
+            if strongest_interest == "People & Society":
+                reply = (
+                    "Based on your Humanities stream and your strongest "
+                    "interest in People & Society, your results point "
+                    "towards careers such as Psychology, Sociology, "
+                    "Human Resources, Social Research and Counselling."
+                )
 
-        print("AI ERROR:", error)
+            elif strongest_interest == "Creative Fields":
+                reply = (
+                    "Based on your Humanities stream and your interest "
+                    "in Creative Fields, possible career directions "
+                    "include Graphic Design, Content Creation, Writing, "
+                    "UX/UI Design and Media."
+                )
+            elif strongest_interest == "Law & Public Policy":
+                reply = (
+                    "Based on your Humanities stream and your interest "
+                    "in Law & Public Policy, possible careers include "
+                    "Law, Policy Analysis, Legal Research, Political "
+                    "Analysis and Civil Services."
+                )
+            else:
+                reply = (
+                    f"Based on your Humanities stream and your strongest "
+                    f"interest in {strongest_interest}, your assessment "
+                    f"suggests exploring careers that combine your "
+                    f"interests with your strengths."
+                )
+        elif stream.lower() == "commerce":
+            reply = (
+                f"Based on your Commerce stream and your strongest "
+                f"interest in {strongest_interest}, possible career "
+                f"areas include finance, business, economics, marketing "
+                f"and management."
+            )
+        elif stream.lower() == "science":
+            reply = (
+                f"Based on your Science stream and your strongest "
+                f"interest in {strongest_interest}, possible career "
+                f"areas include research, technology, engineering, "
+                f"medicine and data-related fields."
+            )
+        else:
+            reply = (
+                f"Your selected stream is {stream}, with "
+                f"{strongest_interest} as your strongest interest. "
+                f"These factors are used to identify possible career paths."
+            )
+    # PERSONALITY
+    elif "personality" in message:
+        reply = (
+            f"Your personality score was {personality_score}/50. "
+            f"This is one of the four areas used by CareerCompassAI. "
+            f"It is considered together with your academics, skills "
+            f"and interests rather than being used on its own."
+        )
+    # ACADEMICS
+    elif "academic" in message or "academics" in message:
+        reply = (
+            f"Your academic score was {academic_score}/60. "
+            f"This shows how you performed in the academic part of "
+            f"the assessment. CareerCompassAI combines this with your "
+            f"skills, personality and interests."
+        )
+    # SKILLS
+    elif "skill" in message or "skills" in message:
+        reply = (
+            f"Your skills score was {skill_score}/50. "
+            f"This is considered alongside your academic performance, "
+            f"personality and interests when suggesting careers."
+        )
+    # INTERESTS
+    elif "interest" in message or "interests" in message:
 
-        return jsonify({
-    "reply": "I can help you explore careers based on your stream, interests, skills and assessment results. Try asking me about a specific career or your recommended career matches!"
-})
+        reply = (
+            f"Your strongest interest area was {strongest_interest}. "
+            f"Your overall interest score was {interest_score}/40. "
+            f"This helped determine which career areas were most "
+            f"relevant to your assessment."
+        )
+    # RESULTS
+    elif "result" in message or "assessment" in message:
+        reply = (
+            f"Your assessment was based on four areas. "
+            f"Your scores were Academics: {academic_score}/60, "
+            f"Skills: {skill_score}/50, "
+            f"Personality: {personality_score}/50, "
+            f"and Interests: {interest_score}/40. "
+            f"Your strongest interest was {strongest_interest}, "
+            f"and you selected the {stream} stream."
+        )
+    # HELLO
+    elif "hello" in message or "hi" in message:
+        reply = (
+            f"Hi! 👋 I have your assessment results. "
+            f"You selected the {stream} stream and your strongest "
+            f"interest is {strongest_interest}. "
+            f"Ask me about your careers, scores or results!"
+        )
+    # DEFAULT
+    else:
+        reply = (
+            f"Based on your assessment, you are in the {stream} stream "
+            f"and your strongest interest is {strongest_interest}. "
+            f"You can ask me about your career options, personality "
+            f"score, academic score, skills or interests."
+        )
+    return jsonify({
+        "reply": reply
+    })
 if __name__ == "__main__":
     app.run(debug=True)

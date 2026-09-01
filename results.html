@@ -69,18 +69,20 @@
         </div>
     </section>
     <!-- CHATBOT -->
-    <section class="chatbot-prompt">
-        <h2>Want to understand your results?</h2>
-        <p>
-            Ask CareerCompassAI about your career matches,
-            strengths or possible career paths.
-        </p>
-        <a href="/chatbot.html">
-            <button type="button">
-                Talk to CareerCompassAI →
-            </button>
-        </a>
-    </section>
+<section class="chatbot-prompt">
+
+    <h2>Want to understand your results?</h2>
+
+    <p>
+        Ask CareerCompassAI about your career matches,
+        strengths or possible career paths.
+    </p>
+    <a href="/chatbot.html?stream={{ stream | urlencode }}&interest={{ strongest_interest | urlencode }}&academic={{ academic_score }}&skills={{ skill_score }}&personality={{ personality_score }}&interests={{ interest_score }}">
+    <button type="button">
+        Talk to CareerCompassAI →
+    </button>
+</a>
+</section>
 </div>
 </body>
 </html>
