@@ -234,8 +234,8 @@ button:hover{
 .student-section{
     min-height:85vh;
     display:flex;
-    justify-content:centre;
-    align-items:centre;
+    justify-content:center;
+    align-items:center;
     padding:40px;
 }
 .student-card{
@@ -261,6 +261,10 @@ button:hover{
     display:flex;
     gap:25px;
     margin-bottom:25px;
+    flex-wrap:wrap;
+}
+.input-row .input-group{
+    flex:1 1 calc(50% - 13px);
 }
 .input-group label{
     color:#D5B893;
@@ -926,4 +930,25 @@ button:hover{
     .chat-input-area button {
         padding: 15px;
     }
+}
+select {
+    color: white;
+    background-color: #536784;
+}
+select option {
+    color: #222;
+    background-color: white;
+}
+select option:checked {
+    color: white;
+    background-color: #536784;
+}
+.student-card form > button{
+    width:100%;
+    display:block;
+    margin-top:10px;
+}
+select option{
+    color:#222;
+    background:#fff;
 }
